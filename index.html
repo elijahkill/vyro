@@ -166,20 +166,60 @@ return String(value).replace(/[&<>"']/g,char=>({
 })[char]);
 }
 
-function showDetails(id){
-const movie=movies.find(item=>item.id===id);
-if(!movie)return;
-document.getElementById("detailTitle").textContent=movie.title||"Movie";
-document.getElementById("detailInfo").textContent=
-(movie.release_date||"Release date unknown")+" · ★ "+Number(movie.vote_average||0).toFixed(1);
-document.getElementById("detailOverview").textContent=
-movie.overview||"No description available.";
-document.getElementById("detailImage").src=movie.backdrop_path
-?"https://image.tmdb.org/t/p/w780"+movie.backdrop_path
-:movie.poster_path
-?"https://image.tmdb.org/t/p/w500"+movie.poster_path:"";
-document.getElementById("modal").style.display="block";
-}
+async function showDetails(id){
+  const movie = movies.find(item => item.id === id);
+  if(!movie) return;
+
+  const modal = document.getElementById("modal");
+  const title = document.getElementById("detailTitle");
+  const info = document.getElementById("detailInfo");
+  const overview = document.getElementById("detailOverview");
+  const image = document.getElementById("detailImage");
+
+  title.textContent = movie.title;
+  info.textContent = "Loading movie information...";
+  overview.textContent = movie.overview || "No description available.";
+
+  image.src = movie.backdrop_path
+    ? "https://image.tmdb.org/t/p/w780" + movie.backdrop_path
+    : "https://image.tmdb.org/t/p/w500" + movie.poster_path;
+
+  modal.style.display = "block";
+
+  try {
+    const response = await fetch("/api/movie?id=" + movie.id);
+    if(!response.ok) throw new Error("Request failed");
+
+    const data = await response.json();
+
+    const genres = (data.genres || [])
+      .map(g => g.name).join(", ");
+
+    const cast = (data.credits?.cast || [])
+      .slice(0, 5)
+      .map(person => person.name).join(", ");
+
+    const providers = data["watch/providers"]?.results?.NG;
+
+    const services = [
+      ...(providers?.flatrate || []),
+      ...(providers?.free || [])
+    ].map(p => p.provider_name);
+
+    info.textContent =
+      "Release: " + (data.release_date || "Unknown") +
+      " | Rating: " + (data.vote_average?.toFixed(1) || "N/A") +
+      " | Runtime: " + (data.runtime ? data.runtime + " min" : "Unknown") +
+      " | Genres: " + (genres || "Unknown") +
+      " | Cast: " + (cast || "Unknown") +
+      " | Streaming: " + (services.join(", ") || "No free streaming service listed for Nigeria");
+
+    overview.textContent = data.overview || "No description available.";
+
+  } catch(error) {
+    info.textContent = "Movie details could not be loaded. Please try again.";
+  }
+  }
 
 function closeModal(){
 document.getElementById("modal").style.display="none";
