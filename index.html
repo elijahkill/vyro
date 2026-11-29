@@ -1,1 +1,92 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
+<title>VYRO — Discover Movies</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090d;color:#fff;font-family:Arial,sans-serif}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #24242c;background:#101016;position:sticky;top:0;z-index:5}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px}
+.logo span{color:#a78bfa}
+nav{display:flex;gap:24px}
+nav a{color:#aaa;text-decoration:none;font-size:14px}
+nav a:hover{color:white}
+.search{background:#202029;border:1px solid #333340;border-radius:20px;padding:10px 14px;color:white;width:190px}
+.hero{margin:28px 6%;padding:65px 35px;border-radius:18px;min-height:330px;background:linear-gradient(100deg,#21172f,#11111a 65%,#281c39);display:flex;flex-direction:column;justify-content:center}
+.tag{color:#c4b5fd;font-size:12px;letter-spacing:3px;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,7vw,65px);margin-bottom:14px}
+.hero p{color:#bbb;max-width:430px;line-height:1.7}
+.hero button{margin-top:22px;width:max-content;padding:13px 25px;background:#8b5cf6;border:0;border-radius:7px;color:white;font-weight:bold}
+section{padding:20px 6% 35px}
+.section-title{font-size:22px;margin-bottom:20px}
+.categories{display:flex;gap:10px;overflow:auto;margin-bottom:28px}
+.categories button{background:#1c1c25;color:#ddd;border:1px solid #30303a;border-radius:20px;padding:9px 17px;white-space:nowrap}
+.categories button.active{background:#8b5cf6;color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.movie{background:#15151d;border-radius:10px;overflow:hidden;transition:.2s}
+.movie:hover{transform:translateY(-5px)}
+.poster{height:220px;background:linear-gradient(145deg,#34234a,#181822);display:flex;align-items:center;justify-content:center;font-size:42px;color:#bba5eb}
+.movie-info{padding:13px}
+.movie-info h3{font-size:15px;margin-bottom:7px}
+.movie-info p{color:#999;font-size:12px}
+footer{text-align:center;padding:30px;color:#777;border-top:1px solid #25252c;font-size:12px}
+@media(max-width:650px){
+header{padding:0 4%;height:62px}
+.logo{font-size:24px}
+nav{gap:12px}
+nav a{font-size:12px}
+.search{display:none}
+.hero{margin:18px 4%;padding:35px 22px;min-height:280px}
+section{padding:20px 4%}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.poster{height:190px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">VYRO<span>.</span></div>
+<nav>
+<a href="#">Home</a>
+<a href="#movies">Movies</a>
+<a href="#series">Series</a>
+</nav>
+<input class="search" placeholder="Search movies..." id="search">
+</header>
+
+<div class="hero">
+<div class="tag">YOUR MOVIE DESTINATION</div>
+<h1>Discover your<br>next favourite.</h1>
+<p>Explore movies, discover hidden gems and find films you can watch for free.</p>
+<button onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">Explore Movies →</button>
+</div>
+
+<section id="movies">
+<h2 class="section-title">Explore Movies</h2>
+<div class="categories">
+<button class="active">All</button>
+<button>Action</button>
+<button>Adventure</button>
+<button>Comedy</button>
+<button>Horror</button>
+<button>Sci-Fi</button>
+</div>
+<div class="grid" id="movieGrid">
+<div class="movie"><div class="poster">▶</div><div class="movie-info"><h3>Movie collection</h3><p>Discover something new</p></div></div>
+<div class="movie"><div class="poster">✦</div><div class="movie-info"><h3>Coming soon</h3><p>More movies to explore</p></div></div>
+<div class="movie"><div class="poster">◈</div><div class="movie-info"><h3>Free classics</h3><p>Watch eligible free films</p></div></div>
+<div class="movie"><div class="poster">◆</div><div class="movie-info"><h3>New discoveries</h3><p>Your next favourite awaits</p></div></div>
+</div>
+</section>
+
+<footer>
+VYRO. — Discover. Watch. Enjoy.<br><br>
+© 2026 VYRO. All rights reserved.
+</footer>
+</body>
+</html>
+
