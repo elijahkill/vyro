@@ -3,12 +3,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Watch on VYRO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big Buck Bunny | VYRO</title>
+
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -25,37 +24,40 @@
     header a {
       color: #b68cff;
       text-decoration: none;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: bold;
     }
 
     main {
       max-width: 1000px;
       margin: 35px auto;
-      padding: 0 16px;
+      padding: 0 15px;
     }
 
-    .player {
+    video {
+      display: block;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 14px;
-      overflow: hidden;
+      background: black;
+      border-radius: 12px;
     }
 
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+    h1 { margin-top: 25px; }
 
-    h1 {
-      margin-top: 25px;
-    }
-
-    .description {
+    p {
       color: #aaa;
       line-height: 1.7;
+    }
+
+    .download {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 13px 22px;
+      background: #8b5cf6;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
     }
 
     .credit {
@@ -65,12 +67,10 @@
       border-radius: 10px;
       color: #aaa;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    .credit a {
-      color: #b68cff;
-    }
+    .credit a { color: #b68cff; }
   </style>
 </head>
 
@@ -80,30 +80,38 @@
   </header>
 
   <main>
-    <div class="player">
-      <iframe
-        src="https://www.youtube-nocookie.com/embed/YE7VzlLtp-4?rel=0"
-        title="Big Buck Bunny"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
-    </div>
+    <video controls playsinline preload="metadata">
+      <source
+        src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Big_Buck_Bunny_medium.ogv"
+        type="video/ogg">
+      Your browser does not support this video.
+    </video>
 
     <h1>Big Buck Bunny</h1>
 
-    <p class="description">
-      A giant rabbit enjoys a peaceful day until three troublesome
-      rodents disturb his forest home. A funny animated adventure
-      from Blender Foundation.
+    <p>
+      A giant rabbit's peaceful morning is interrupted by
+      three troublesome rodents. Watch the complete animated
+      short film right here on VYRO.
     </p>
 
+    <a class="download"
+       href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Big_Buck_Bunny_medium.ogv"
+       download>
+       Download Movie
+    </a>
+
     <div class="credit">
-      © 2008 Blender Foundation / www.bigbuckbunny.org.<br>
+      Film: Big Buck Bunny (2008)<br>
+      © Blender Foundation<br>
       Licensed under
-      <a href="https://creativecommons.org/licenses/by/3.0/"
-         target="_blank">Creative Commons Attribution 3.0</a>.<br>
-      Original film uploaded by Blender.
+      <a href="https://creativecommons.org/licenses/by/3.0/">
+        Creative Commons Attribution 3.0
+      </a>.<br>
+      Original film credits must be retained when distributing
+      the complete movie.
     </div>
   </main>
 </body>
 </html>
+
