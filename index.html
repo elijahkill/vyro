@@ -342,12 +342,26 @@ async function showDetails(id){
           : ""}
         <p class="note">Availability and subscription requirements may vary. Check the provider before watching.</p>
       `;
-    }else{
-      watchSection.innerHTML = `
-        <h3>Watch</h3>
-        <p>No legal streaming provider is currently listed for this movie in Nigeria.</p>
-      `;
     }
+else {
+  watchSection.innerHTML = `
+    <h3>Watch on VYRO</h3>
+    <p>Watch available films directly on VYRO.</p>
+    <a href="/watch.html"
+       style="
+         display:inline-block;
+         padding:12px 22px;
+         background:#8b5cf6;
+         color:white;
+         text-decoration:none;
+         border-radius:8px;
+         font-weight:bold;
+       ">
+       Watch Now
+    </a>
+  `;
+}
+
 
     // No unauthorised movie downloads
     document.getElementById("downloadSection").innerHTML = `
