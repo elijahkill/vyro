@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Big Buck Bunny | VYRO</title>
+  <title>Watch on VYRO</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -35,8 +35,8 @@
     }
 
     video {
-      display: block;
       width: 100%;
+      display: block;
       aspect-ratio: 16 / 9;
       background: black;
       border-radius: 12px;
@@ -51,13 +51,12 @@
 
     .download {
       display: inline-block;
-      margin-top: 15px;
       padding: 13px 22px;
       background: #8b5cf6;
       color: white;
       text-decoration: none;
       border-radius: 8px;
-      font-weight: bold;
+      margin-top: 15px;
     }
 
     .credit {
@@ -69,8 +68,6 @@
       font-size: 13px;
       line-height: 1.7;
     }
-
-    .credit a { color: #b68cff; }
   </style>
 </head>
 
@@ -80,38 +77,33 @@
   </header>
 
   <main>
-    <video controls playsinline preload="metadata">
+    <video id="player" controls playsinline preload="metadata">
       <source
-        src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Big_Buck_Bunny_medium.ogv"
-        type="video/ogg">
-      Your browser does not support this video.
+        id="movieSource"
+        src="https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4"
+        type="video/mp4">
+      Your browser cannot play this video.
     </video>
 
-    <h1>Big Buck Bunny</h1>
+    <h1 id="movieTitle">Big Buck Bunny</h1>
 
-    <p>
-      A giant rabbit's peaceful morning is interrupted by
-      three troublesome rodents. Watch the complete animated
-      short film right here on VYRO.
+    <p id="description">
+      Watch the complete animated film directly on VYRO.
     </p>
 
-    <a class="download"
-       href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Big_Buck_Bunny_medium.ogv"
+    <a id="download" class="download"
+       href="https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4"
        download>
        Download Movie
     </a>
 
     <div class="credit">
-      Film: Big Buck Bunny (2008)<br>
-      © Blender Foundation<br>
-      Licensed under
-      <a href="https://creativecommons.org/licenses/by/3.0/">
-        Creative Commons Attribution 3.0
-      </a>.<br>
-      Original film credits must be retained when distributing
-      the complete movie.
+      Big Buck Bunny (2008)<br>
+      © Blender Foundation / www.bigbuckbunny.org<br>
+      Creative Commons Attribution 3.0.
     </div>
   </main>
 </body>
 </html>
+
 
